@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: stockflow-db
+    environment:
+      POSTGRES_DB: stockflow
+      POSTGRES_USER: stockflow
+      POSTGRES_PASSWORD: ${STOCKFLOW_DB_PASSWORD:?Defina STOCKFLOW_DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - stockflow-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stockflow -d stockflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: stockflow-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      STOCKFLOW_DB_URL: jdbc:postgresql://db:5432/stockflow
+      STOCKFLOW_DB_USER: stockflow
+      STOCKFLOW_DB_PASSWORD: ${STOCKFLOW_DB_PASSWORD:?Defina STOCKFLOW_DB_PASSWORD}
+      STOCKFLOW_JWT_SECRET: ${STOCKFLOW_JWT_SECRET:?Defina STOCKFLOW_JWT_SECRET}
+      STOCKFLOW_ADMIN_PASSWORD: ${STOCKFLOW_ADMIN_PASSWORD:?Defina STOCKFLOW_ADMIN_PASSWORD}
+      STOCKFLOW_AI_ENABLED: "true"
+      STOCKFLOW_AI_PROVIDER: ${STOCKFLOW_AI_PROVIDER:-off}
+      STOCKFLOW_AI_BASE_URL: ${STOCKFLOW_AI_BASE_URL:-}
+      STOCKFLOW_AI_MODEL: ${STOCKFLOW_AI_MODEL:-}
+      STOCKFLOW_AI_API_KEY: ${STOCKFLOW_AI_API_KEY:-}
+    ports:
+      - "8080:8080"
+
+volumes:
+  stockflow-data:

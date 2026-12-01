@@ -1,0 +1,10 @@
+target/
+.mvn/wrapper/maven-wrapper.jar
+*.iml
+.idea/
+.vscode/
+.git/
+.gitignore
+README.md
+requests.http
+docker-compose.yml

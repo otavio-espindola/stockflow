@@ -1,0 +1,1 @@
+var e=[`ADMIN`,`OPERATOR`,`VIEWER`],t=[`UN`,`KG`,`G`,`L`,`ML`,`M`,`CM`,`BOX`,`PACK`],n=[`ENTRY`,`EXIT`,`TRANSFER_OUT`,`TRANSFER_IN`,`ADJUSTMENT`];export{e as n,t as r,n as t};

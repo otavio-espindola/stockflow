@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: ${STOCKFLOW_DB_URL:jdbc:postgresql://localhost:5432/stockflow}
+    username: ${STOCKFLOW_DB_USER:stockflow}
+    password: ${STOCKFLOW_DB_PASSWORD:stockflow}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  h2:
+    console:
+      enabled: false
+
+stockflow:
+  jwt:
+    secret: ${STOCKFLOW_JWT_SECRET}
+  bootstrap:
+    admin-password: ${STOCKFLOW_ADMIN_PASSWORD}
+
+logging:
+  level:
+    com.stockflow: INFO

@@ -1,0 +1,215 @@
+### StockFlow - coleção de requisições
+### Compatível com IntelliJ IDEA / JetBrains HTTP Client e VS Code REST Client.
+### Execute as requisições na ordem: login, categorias, depósitos, fornecedores, produtos, movimentações.
+
+@host = http://localhost:8080
+@base = {{host}}/api/v1
+
+### 1. Login (guarda o token automaticamente)
+# @name login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "<seu-email>",
+  "password": "<sua-senha>"
+}
+
+> {%
+    client.global.set("token", response.body.accessToken);
+%}
+
+### 2. Usuário autenticado
+GET {{base}}/auth/me
+Authorization: Bearer {{token}}
+
+### 3. Criar usuário VIEWER (somente ADMIN)
+POST {{base}}/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Consulta",
+  "email": "<email-do-leitor>",
+  "password": "<senha-do-leitor>",
+  "role": "VIEWER"
+}
+
+### 4. Listar usuários
+GET {{base}}/users?page=0&size=20
+Authorization: Bearer {{token}}
+
+### 5. Criar categoria
+# @name category
+POST {{base}}/categories
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Bebidas",
+  "description": "Bebidas em geral"
+}
+
+> {%
+    client.global.set("categoryId", response.body.id);
+%}
+
+### 6. Listar categorias
+GET {{base}}/categories?q=beb&active=true&page=0&size=20&sort=name,asc
+Authorization: Bearer {{token}}
+
+### 7. Criar depósito de origem
+# @name warehouseSource
+POST {{base}}/warehouses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Depósito Central",
+  "code": "CENTRAL",
+  "address": "Rua A, 100"
+}
+
+> {%
+    client.global.set("sourceWarehouseId", response.body.id);
+%}
+
+### 8. Criar depósito de destino
+# @name warehouseDestination
+POST {{base}}/warehouses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Depósito Loja",
+  "code": "LOJA"
+}
+
+> {%
+    client.global.set("destinationWarehouseId", response.body.id);
+%}
+
+### 9. Criar fornecedor
+# @name supplier
+POST {{base}}/suppliers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Distribuidora ABC",
+  "document": "12.345.678/0001-90",
+  "email": "contato@abc.com",
+  "phone": "(11) 99999-0000",
+  "address": "Av. Brasil, 1000"
+}
+
+> {%
+    client.global.set("supplierId", response.body.id);
+%}
+
+### 10. Criar produto
+# @name product
+POST {{base}}/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "sku": "COCA-2L",
+  "name": "Coca-Cola 2L",
+  "description": "Refrigerante de cola 2 litros",
+  "unit": "UN",
+  "categoryId": {{categoryId}},
+  "minStock": 5,
+  "lastUnitCost": 0
+}
+
+> {%
+    client.global.set("productId", response.body.id);
+%}
+
+### 11. Listar produtos (filtro de estoque baixo)
+GET {{base}}/products?lowStock=true&active=true&page=0&size=20&sort=name,asc
+Authorization: Bearer {{token}}
+
+### 12. Entrada de estoque (compra)
+POST {{base}}/movements/entry
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "productId": {{productId}},
+  "warehouseId": {{sourceWarehouseId}},
+  "quantity": 10,
+  "unitCost": 5.50,
+  "supplierId": {{supplierId}},
+  "note": "Compra inicial"
+}
+
+### 13. Saída de estoque (venda/consumo)
+POST {{base}}/movements/exit
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "productId": {{productId}},
+  "warehouseId": {{sourceWarehouseId}},
+  "quantity": 4,
+  "reason": "Venda"
+}
+
+### 14. Transferência entre depósitos
+POST {{base}}/movements/transfer
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "productId": {{productId}},
+  "sourceWarehouseId": {{sourceWarehouseId}},
+  "destinationWarehouseId": {{destinationWarehouseId}},
+  "quantity": 2,
+  "note": "Reposição da loja"
+}
+
+### 15. Ajuste de inventário (define o saldo final)
+POST {{base}}/movements/adjustment
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "productId": {{productId}},
+  "warehouseId": {{sourceWarehouseId}},
+  "newQuantity": 3,
+  "reason": "Inventário físico"
+}
+
+### 16. Consultar saldo de um produto em um depósito
+GET {{base}}/stocks/{{productId}}/{{sourceWarehouseId}}
+Authorization: Bearer {{token}}
+
+### 17. Consultar estoques com filtros
+GET {{base}}/stocks?warehouseId={{sourceWarehouseId}}&lowStock=false&page=0&size=20&sort=product.name,asc
+Authorization: Bearer {{token}}
+
+### 18. Histórico de movimentações (com filtros e período)
+GET {{base}}/movements?productId={{productId}}&page=0&size=20&sort=createdAt,desc
+Authorization: Bearer {{token}}
+
+### 19. Histórico por período
+GET {{base}}/movements?from=2026-01-01T00:00:00&to=2026-12-31T23:59:59&page=0&size=20
+Authorization: Bearer {{token}}
+
+### 20. Exportar estoque em CSV
+GET {{base}}/reports/stock.csv
+Authorization: Bearer {{token}}
+
+### 21. Exportar movimentações em CSV
+GET {{base}}/reports/movements.csv
+Authorization: Bearer {{token}}
+
+### 22. Desativar produto (bloqueado se houver saldo)
+DELETE {{base}}/products/{{productId}}
+Authorization: Bearer {{token}}
+
+### 23. Reativar produto
+PATCH {{base}}/products/{{productId}}/activate
+Authorization: Bearer {{token}}

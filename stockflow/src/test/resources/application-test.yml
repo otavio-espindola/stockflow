@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:stockflow-test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+stockflow:
+  jwt:
+    secret: stockflow-test-secret-key-with-at-least-32-characters
+    expiration-minutes: 60
+  ai:
+    enabled: false
+  bootstrap:
+    admin-name: Administrador Teste
+    admin-email: admin@stockflow.test
+    admin-password: SenhaDeTeste@123
