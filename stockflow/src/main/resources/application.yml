@@ -63,6 +63,8 @@ stockflow:
     admin-password: ${STOCKFLOW_ADMIN_PASSWORD:admin123}
   cors:
     allowed-origins: ${STOCKFLOW_CORS_ORIGINS:*}
+  security:
+    allow-embedding: ${STOCKFLOW_ALLOW_EMBEDDING:false}
   ai:
     enabled: ${STOCKFLOW_AI_ENABLED:true}
     provider: ${STOCKFLOW_AI_PROVIDER:auto}

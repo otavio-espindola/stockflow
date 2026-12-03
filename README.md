@@ -15,13 +15,19 @@ Este repositório reúne os dois projetos:
 
 Clique em **Open in Codespaces** acima (ou em **Code → Codespaces → Create codespace on main**). O ambiente já vem com Java 17, Node 20 e as dependências do frontend instaladas.
 
-No terminal do Codespaces:
+O Codespaces inicia a aplicação sozinho e abre a pré-visualização da porta 8080 quando ela fica disponível. A primeira execução baixa o Maven e as dependências, então pode levar alguns minutos. Acompanhe o log com:
+
+```bash
+tail -f /tmp/stockflow.log
+```
+
+Se preferir iniciar manualmente (ou se o processo tiver sido encerrado), rode:
 
 ```bash
 bash start.sh
 ```
 
-A porta 8080 é encaminhada automaticamente. Abra a aba **Ports** do VS Code e selecione o link da porta 8080 (ou use a pré-visualização). Entre com:
+A porta 8080 é encaminhada automaticamente. Se a pré-visualização do editor ficar em branco, use a aba **Ports → 8080 → Open in Browser** (ou o ícone de globo). Entre com:
 
 ```text
 admin@stockflow.local
@@ -29,8 +35,6 @@ admin123
 ```
 
 O banco padrão é H2 em memória: ao reiniciar, os dados voltam ao estado inicial. Para persistência, configure o perfil `postgres` com as variáveis do [README do backend](stockflow/README.md).
-
-A primeira execução baixa o Maven e as dependências, então pode levar alguns minutos. Aguarde a linha `Started StockFlowApplication` antes de abrir a porta.
 
 Para alterar a interface e ver no backend integrado:
 
@@ -47,7 +51,8 @@ cd ../stockflow
 |---|---|---|
 | O botão **Open in Codespaces** não aparece | Codespaces desabilitado na conta ou no repositório | Ative em **Settings → Codespaces** e confira o limite de uso da conta |
 | `./mvnw: Permission denied` | Bit de execução perdido no clone | Rode `bash start.sh`; ele ajusta a permissão. Em Codespace antigo, rode `git pull` antes |
-| A porta 8080 não abre | Aplicação ainda iniciando ou porta privada | Aguarde o log de inicialização e abra **Ports → 8080**; se preciso, mude a visibilidade para **Public** |
+| A porta 8080 não abre | Aplicação ainda iniciando ou terminou com erro | Veja `tail -f /tmp/stockflow.log` e aguarde `Started StockFlowApplication`; depois abra **Ports → 8080** |
+| A pré-visualização do editor fica em branco | iframe bloqueado ou app parado | Abra **Ports → 8080 → Open in Browser**; em Codespace antigo, rode **Codespaces: Rebuild Container** para aplicar o novo `devcontainer.json` |
 | Tela branca ou erros de API | Frontend embutido desatualizado | Rode `cd stockflow-web && npm run build:backend`, depois reinicie o backend |
 
 ## Como executar

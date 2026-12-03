@@ -3,6 +3,7 @@ package com.stockflow.config;
 import java.util.Arrays;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -34,15 +35,18 @@ public class SecurityConfig {
     private final RestAuthenticationEntryPoint authenticationEntryPoint;
     private final RestAccessDeniedHandler accessDeniedHandler;
     private final CorsProperties corsProperties;
+    private final boolean allowEmbedding;
 
     public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter,
             RestAuthenticationEntryPoint authenticationEntryPoint,
             RestAccessDeniedHandler accessDeniedHandler,
-            CorsProperties corsProperties) {
+            CorsProperties corsProperties,
+            @Value("${stockflow.security.allow-embedding:false}") boolean allowEmbedding) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
         this.authenticationEntryPoint = authenticationEntryPoint;
         this.accessDeniedHandler = accessDeniedHandler;
         this.corsProperties = corsProperties;
+        this.allowEmbedding = allowEmbedding;
     }
 
     @Bean
@@ -51,7 +55,15 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
+                // O Codespaces exibe a aplicação dentro de um iframe de outra origem.
+                // Fica desligado por padrão; o devcontainer liga via STOCKFLOW_ALLOW_EMBEDDING.
+                .headers(headers -> headers.frameOptions(frame -> {
+                    if (allowEmbedding) {
+                        frame.disable();
+                    } else {
+                        frame.sameOrigin();
+                    }
+                }))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
                         .requestMatchers(

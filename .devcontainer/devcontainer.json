@@ -6,12 +6,16 @@
       "version": "20"
     }
   },
+  "containerEnv": {
+    "STOCKFLOW_ALLOW_EMBEDDING": "true"
+  },
   "postCreateCommand": "chmod +x start.sh stockflow/mvnw && cd stockflow-web && npm install",
+  "postStartCommand": "nohup bash start.sh > /tmp/stockflow.log 2>&1 &",
   "forwardPorts": [8080],
   "portsAttributes": {
     "8080": {
       "label": "StockFlow",
-      "onAutoForward": "notify"
+      "onAutoForward": "openPreview"
     }
   },
   "customizations": {
