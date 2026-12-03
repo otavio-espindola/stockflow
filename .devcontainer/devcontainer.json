@@ -6,7 +6,7 @@
       "version": "20"
     }
   },
-  "postCreateCommand": "cd stockflow-web && npm install",
+  "postCreateCommand": "chmod +x start.sh stockflow/mvnw && cd stockflow-web && npm install",
   "forwardPorts": [8080],
   "portsAttributes": {
     "8080": {
