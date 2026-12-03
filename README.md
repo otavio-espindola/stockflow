@@ -30,6 +30,8 @@ admin123
 
 O banco padrão é H2 em memória: ao reiniciar, os dados voltam ao estado inicial. Para persistência, configure o perfil `postgres` com as variáveis do [README do backend](stockflow/README.md).
 
+A primeira execução baixa o Maven e as dependências, então pode levar alguns minutos. Aguarde a linha `Started StockFlowApplication` antes de abrir a porta.
+
 Para alterar a interface e ver no backend integrado:
 
 ```bash
@@ -38,6 +40,15 @@ npm run build:backend
 cd ../stockflow
 ./mvnw spring-boot:run
 ```
+
+### Se a demonstração não abrir
+
+| Sintoma | Causa provável | O que fazer |
+|---|---|---|
+| O botão **Open in Codespaces** não aparece | Codespaces desabilitado na conta ou no repositório | Ative em **Settings → Codespaces** e confira o limite de uso da conta |
+| `./mvnw: Permission denied` | Bit de execução perdido no clone | Rode `bash start.sh`; ele ajusta a permissão. Em Codespace antigo, rode `git pull` antes |
+| A porta 8080 não abre | Aplicação ainda iniciando ou porta privada | Aguarde o log de inicialização e abra **Ports → 8080**; se preciso, mude a visibilidade para **Public** |
+| Tela branca ou erros de API | Frontend embutido desatualizado | Rode `cd stockflow-web && npm run build:backend`, depois reinicie o backend |
 
 ## Como executar
 
