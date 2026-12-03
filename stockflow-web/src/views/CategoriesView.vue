@@ -13,10 +13,12 @@ import { apiErrorMessage, fieldErrors } from '../lib/api'
 import { dateTime } from '../lib/format'
 import { toast } from '../lib/toast'
 import { useAuthStore } from '../stores/auth'
+import { useCatalogStore } from '../stores/catalog'
 import { useCategoriesStore } from '../stores/registries'
 import type { Category, CategoryPayload } from '../types/api'
 
 const store = useCategoriesStore()
+const catalog = useCatalogStore()
 const auth = useAuthStore()
 
 const drawerOpen = ref(false)
@@ -60,7 +62,7 @@ async function submit(): Promise<void> {
     await store.save(payload, editing.value?.id ?? null)
     toast.success(editing.value ? 'Categoria atualizada.' : 'Categoria cadastrada.')
     drawerOpen.value = false
-    await store.load()
+    await Promise.all([store.load(), catalog.refresh()])
   } catch (error) {
     errors.value = fieldErrors(error)
     formError.value = Object.keys(errors.value).length
@@ -77,6 +79,7 @@ async function confirmDeactivate(): Promise<void> {
   try {
     await store.deactivate(deactivateTarget.value.id)
     toast.success('Categoria desativada.')
+    await catalog.refresh()
   } catch (error) {
     toast.error(apiErrorMessage(error))
   } finally {
@@ -89,6 +92,7 @@ async function activate(category: Category): Promise<void> {
   try {
     await store.activate(category.id)
     toast.success('Categoria reativada.')
+    await catalog.refresh()
   } catch (error) {
     toast.error(apiErrorMessage(error))
   }

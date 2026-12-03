@@ -11,8 +11,8 @@ POST {{base}}/auth/login
 Content-Type: application/json
 
 {
-  "email": "<seu-email>",
-  "password": "<sua-senha>"
+  "email": "admin@stockflow.local",
+  "password": "admin123"
 }
 
 > {%
@@ -30,8 +30,8 @@ Content-Type: application/json
 
 {
   "name": "Consulta",
-  "email": "<email-do-leitor>",
-  "password": "<senha-do-leitor>",
+  "email": "viewer@stockflow.local",
+  "password": "viewer123",
   "role": "VIEWER"
 }
 

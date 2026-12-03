@@ -23,12 +23,12 @@
     },
     {
       "key": "adminEmail",
-      "value": "<seu-email>",
+      "value": "admin@stockflow.local",
       "type": "string"
     },
     {
       "key": "adminPassword",
-      "value": "<sua-senha>",
+      "value": "admin123",
       "type": "string"
     },
     {
@@ -43,12 +43,12 @@
     },
     {
       "key": "viewerEmail",
-      "value": "<email-do-leitor>",
+      "value": "viewer@stockflow.local",
       "type": "string"
     },
     {
       "key": "viewerPassword",
-      "value": "<senha-do-leitor>",
+      "value": "viewer123",
       "type": "string"
     },
     {
@@ -126,7 +126,7 @@
             "auth": {
               "type": "noauth"
             },
-            "description": "Autentica e salva `token` e `userId` nas variáveis da coleção. Configure adminEmail e adminPassword antes de executar."
+            "description": "Autentica e salva `token` e `userId` nas variáveis da coleção. Credenciais padrão: admin@stockflow.local / admin123."
           },
           "response": [],
           "event": [

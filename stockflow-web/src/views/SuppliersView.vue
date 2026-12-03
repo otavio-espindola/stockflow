@@ -13,10 +13,12 @@ import { apiErrorMessage, fieldErrors } from '../lib/api'
 import { documentLabel } from '../lib/format'
 import { toast } from '../lib/toast'
 import { useAuthStore } from '../stores/auth'
+import { useCatalogStore } from '../stores/catalog'
 import { useSuppliersStore } from '../stores/registries'
 import type { Supplier, SupplierPayload } from '../types/api'
 
 const store = useSuppliersStore()
+const catalog = useCatalogStore()
 const auth = useAuthStore()
 
 const drawerOpen = ref(false)
@@ -73,7 +75,7 @@ async function submit(): Promise<void> {
     await store.save(payload, editing.value?.id ?? null)
     toast.success(editing.value ? 'Fornecedor atualizado.' : 'Fornecedor cadastrado.')
     drawerOpen.value = false
-    await store.load()
+    await Promise.all([store.load(), catalog.refresh()])
   } catch (error) {
     errors.value = fieldErrors(error)
     formError.value = Object.keys(errors.value).length
@@ -90,6 +92,7 @@ async function confirmDeactivate(): Promise<void> {
   try {
     await store.deactivate(deactivateTarget.value.id)
     toast.success('Fornecedor desativado.')
+    await catalog.refresh()
   } catch (error) {
     toast.error(apiErrorMessage(error))
   } finally {
@@ -102,6 +105,7 @@ async function activate(supplier: Supplier): Promise<void> {
   try {
     await store.activate(supplier.id)
     toast.success('Fornecedor reativado.')
+    await catalog.refresh()
   } catch (error) {
     toast.error(apiErrorMessage(error))
   }

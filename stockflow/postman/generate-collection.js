@@ -78,12 +78,12 @@ const collection = {
   },
   variable: [
     { key: "baseUrl", value: "http://localhost:8080", type: "string" },
-    { key: "adminEmail", value: "<seu-email>", type: "string" },
-    { key: "adminPassword", value: "<sua-senha>", type: "string" },
+    { key: "adminEmail", value: "admin@stockflow.local", type: "string" },
+    { key: "adminPassword", value: "admin123", type: "string" },
     { key: "token", value: "", type: "string" },
     { key: "userId", value: "", type: "string" },
-    { key: "viewerEmail", value: "<email-do-leitor>", type: "string" },
-    { key: "viewerPassword", value: "<senha-do-leitor>", type: "string" },
+    { key: "viewerEmail", value: "viewer@stockflow.local", type: "string" },
+    { key: "viewerPassword", value: "viewer123", type: "string" },
     { key: "viewerToken", value: "", type: "string" },
     { key: "viewerUserId", value: "", type: "string" },
     { key: "categoryId", value: "", type: "string" },
@@ -101,7 +101,7 @@ const collection = {
           password: "{{adminPassword}}",
         },
         description:
-          "Autentica e salva `token` e `userId` nas variáveis da coleção. Configure adminEmail e adminPassword antes de executar.",
+          "Autentica e salva `token` e `userId` nas variáveis da coleção. Credenciais padrão: admin@stockflow.local / admin123.",
         test: [
           "const data = pm.response.json();",
           'pm.test("Status 200", () => pm.response.to.have.status(200));',

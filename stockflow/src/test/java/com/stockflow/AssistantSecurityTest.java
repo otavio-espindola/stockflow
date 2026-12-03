@@ -28,7 +28,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 class AssistantSecurityTest {
 
     private static final String ADMIN_EMAIL = "admin@stockflow.test";
-    private static final String ADMIN_PASSWORD = "SenhaDeTeste@123";
+    private static final String ADMIN_PASSWORD = "admin123";
 
     @Autowired
     private MockMvc mockMvc;
@@ -51,11 +51,11 @@ class AssistantSecurityTest {
         Map<String, Object> user = new LinkedHashMap<>();
         user.put("name", "Leitor");
         user.put("email", "viewer@stockflow.test");
-        user.put("password", "SenhaViewer@123");
+        user.put("password", "senha123");
         user.put("role", "VIEWER");
 
         postJson("/api/v1/users", adminToken, user).andExpect(status().isCreated());
-        String viewerToken = login("viewer@stockflow.test", "SenhaViewer@123");
+        String viewerToken = login("viewer@stockflow.test", "senha123");
 
         Map<String, Object> question = Map.of("question", "Quais produtos estão abaixo do estoque mínimo?");
 

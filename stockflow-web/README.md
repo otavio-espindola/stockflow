@@ -39,7 +39,12 @@ O comando gera `dist/` e copia seu conteúdo para `../stockflow/src/main/resourc
 
 O botão **Assistente** no cabeçalho abre um painel lateral para tirar dúvidas e consultar dados reais. As perguntas são enviadas a `POST /api/v1/assistant/chat`, sempre com JWT e somente leitura. O histórico fica no `localStorage`, separado por usuário, com limite de 50 mensagens e opção de limpar a conversa. Sem provedor de IA configurado no backend, as respostas vêm diretamente dos dados consultados.
 
-O backend cria um usuário administrador inicial no perfil padrão. As credenciais são definidas pelas variáveis `STOCKFLOW_ADMIN_EMAIL` e `STOCKFLOW_ADMIN_PASSWORD` e **não são publicadas neste repositório**; consulte o README do backend para as configurar.
+Credenciais iniciais (criadas pelo backend no perfil padrão):
+
+```text
+admin@stockflow.local
+admin123
+```
 
 > O H2 do backend é em memória: ao reiniciar a API, os dados de exemplo e os usuários criados são perdidos.
 

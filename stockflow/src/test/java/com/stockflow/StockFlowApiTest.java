@@ -33,7 +33,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 class StockFlowApiTest {
 
     private static final String ADMIN_EMAIL = "admin@stockflow.test";
-    private static final String ADMIN_PASSWORD = "SenhaDeTeste@123";
+    private static final String ADMIN_PASSWORD = "admin123";
 
     @Autowired
     private MockMvc mockMvc;
@@ -170,11 +170,11 @@ class StockFlowApiTest {
         Map<String, Object> user = new LinkedHashMap<>();
         user.put("name", "Consultor");
         user.put("email", "viewer@stockflow.test");
-        user.put("password", "SenhaViewer@123");
+        user.put("password", "viewer123");
         user.put("role", "VIEWER");
         postJson("/api/v1/users", adminToken, user).andExpect(status().isCreated());
 
-        String viewerToken = login("viewer@stockflow.test", "SenhaViewer@123");
+        String viewerToken = login("viewer@stockflow.test", "viewer123");
 
         mockMvc.perform(get("/api/v1/products").header(HttpHeaders.AUTHORIZATION, bearer(viewerToken)))
                 .andExpect(status().isOk());

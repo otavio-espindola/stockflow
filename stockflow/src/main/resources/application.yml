@@ -55,12 +55,12 @@ management:
 
 stockflow:
   jwt:
-    secret: ${STOCKFLOW_JWT_SECRET}
+    secret: ${STOCKFLOW_JWT_SECRET:stockflow-dev-secret-key-with-at-least-32-characters-long}
     expiration-minutes: ${STOCKFLOW_JWT_EXPIRATION_MINUTES:120}
   bootstrap:
     admin-name: ${STOCKFLOW_ADMIN_NAME:Administrador}
-    admin-email: ${STOCKFLOW_ADMIN_EMAIL}
-    admin-password: ${STOCKFLOW_ADMIN_PASSWORD}
+    admin-email: ${STOCKFLOW_ADMIN_EMAIL:admin@stockflow.local}
+    admin-password: ${STOCKFLOW_ADMIN_PASSWORD:admin123}
   cors:
     allowed-origins: ${STOCKFLOW_CORS_ORIGINS:*}
   ai:

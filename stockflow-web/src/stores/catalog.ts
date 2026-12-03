@@ -11,7 +11,7 @@ export const useCatalogStore = defineStore('catalog', () => {
   let loaded = false
 
   async function ensure(force = false): Promise<void> {
-    if (loading.value) return
+    if (loading.value && !force) return
     if (loaded && !force) return
     loading.value = true
     try {
@@ -30,6 +30,10 @@ export const useCatalogStore = defineStore('catalog', () => {
     }
   }
 
+  function refresh(): Promise<void> {
+    return ensure(true)
+  }
+
   function categoryName(id: number | null | undefined): string {
     if (id === null || id === undefined) return '—'
     return categories.value.find((item) => item.id === id)?.name ?? `#${id}`
@@ -41,5 +45,5 @@ export const useCatalogStore = defineStore('catalog', () => {
     return warehouse ? `${warehouse.code} · ${warehouse.name}` : `#${id}`
   }
 
-  return { categories, warehouses, suppliers, loading, ensure, categoryName, warehouseLabel }
+  return { categories, warehouses, suppliers, loading, ensure, refresh, categoryName, warehouseLabel }
 })

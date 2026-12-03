@@ -79,7 +79,7 @@ export const useAssistantStore = defineStore('assistant', () => {
     const now = new Date().toISOString()
     messages.value = [
       ...messages.value,
-      { id: newId(), role: 'user', text, links: [], aiUsed: false, error: false, createdAt: now },
+      { id: newId(), role: 'user' as const, text, links: [], aiUsed: false, error: false, createdAt: now },
     ].slice(-MAX_MESSAGES)
     loading.value = true
 
@@ -89,7 +89,7 @@ export const useAssistantStore = defineStore('assistant', () => {
         ...messages.value,
         {
           id: newId(),
-          role: 'assistant',
+          role: 'assistant' as const,
           text: response.answer,
           links: response.links ?? [],
           aiUsed: response.aiUsed,
@@ -102,7 +102,7 @@ export const useAssistantStore = defineStore('assistant', () => {
         ...messages.value,
         {
           id: newId(),
-          role: 'assistant',
+          role: 'assistant' as const,
           text: apiErrorMessage(error),
           links: [],
           aiUsed: false,

@@ -101,7 +101,7 @@ async function submit(): Promise<void> {
     await store.save(editing.value?.id ?? null, payload)
     toast.success(editing.value ? 'Produto atualizado.' : 'Produto cadastrado.')
     drawerOpen.value = false
-    await store.load()
+    await Promise.all([store.load(), catalog.refresh()])
   } catch (error) {
     errors.value = fieldErrors(error)
     formError.value = Object.keys(errors.value).length

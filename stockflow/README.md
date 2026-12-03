@@ -192,9 +192,12 @@ Rotas públicas: `POST /api/v1/auth/login`, Swagger (`/swagger-ui.html`, `/swagg
 
 ### Usuário inicial
 
-Quando a tabela de usuários está vazia, o sistema cria um administrador inicial a partir das variáveis `STOCKFLOW_ADMIN_NAME`, `STOCKFLOW_ADMIN_EMAIL` e `STOCKFLOW_ADMIN_PASSWORD`. Nenhuma credencial padrão é divulgada neste repositório.
+Quando a tabela de usuários está vazia, o sistema cria um administrador:
 
-> Defina uma senha forte em `STOCKFLOW_ADMIN_PASSWORD` e um segredo seguro em `STOCKFLOW_JWT_SECRET` antes de qualquer uso ou exposição pública.
+- **E-mail:** `admin@stockflow.local`
+- **Senha:** `admin123`
+
+> Altere a senha e o segredo JWT antes de qualquer exposição pública. Em produção, defina `STOCKFLOW_JWT_SECRET` e `STOCKFLOW_ADMIN_PASSWORD`.
 
 ---
 
@@ -204,16 +207,6 @@ Quando a tabela de usuários está vazia, o sistema cria um administrador inicia
 
 - **Java 17** ou superior.
 - Não é necessário ter Maven instalado: o projeto inclui o **Maven Wrapper**.
-
-### Configuração obrigatória
-
-Antes de executar, defina as variáveis do administrador inicial e do segredo JWT. **Este repositório não contém credenciais funcionais** — os valores abaixo são apenas exemplos.
-
-```powershell
-$env:STOCKFLOW_ADMIN_EMAIL = "<seu-email>"
-$env:STOCKFLOW_ADMIN_PASSWORD = "<sua-senha-forte>"
-$env:STOCKFLOW_JWT_SECRET = "<segredo-com-no-minimo-32-caracteres>"
-```
 
 ### Windows (PowerShell)
 
@@ -260,8 +253,8 @@ Durante o desenvolvimento do frontend, o Vite continua disponível em `http://lo
 $env:SPRING_PROFILES_ACTIVE = "postgres"
 $env:STOCKFLOW_DB_URL = "jdbc:postgresql://localhost:5432/stockflow"
 $env:STOCKFLOW_DB_USER = "stockflow"
-$env:STOCKFLOW_DB_PASSWORD = "<defina-uma-senha-forte>"
-$env:STOCKFLOW_JWT_SECRET = "<defina-um-segredo-com-no-minimo-32-caracteres>"
+$env:STOCKFLOW_DB_PASSWORD = "stockflow"
+$env:STOCKFLOW_JWT_SECRET = "um-segredo-forte-com-no-minimo-32-caracteres"
 .\mvnw.cmd spring-boot:run
 ```
 
@@ -275,12 +268,12 @@ $env:STOCKFLOW_JWT_SECRET = "<defina-um-segredo-com-no-minimo-32-caracteres>"
 | `SPRING_PROFILES_ACTIVE` | vazio (H2) | Use `postgres` para PostgreSQL. |
 | `STOCKFLOW_DB_URL` | `jdbc:postgresql://localhost:5432/stockflow` | URL do PostgreSQL (perfil `postgres`). |
 | `STOCKFLOW_DB_USER` | `stockflow` | Usuário do banco. |
-| `STOCKFLOW_DB_PASSWORD` | (definir por ambiente) | Senha do banco. |
-| `STOCKFLOW_JWT_SECRET` | segredo de desenvolvimento | Chave HMAC do JWT (mínimo 32 caracteres; obrigatória no perfil `postgres`). |
+| `STOCKFLOW_DB_PASSWORD` | `stockflow` | Senha do banco. |
+| `STOCKFLOW_JWT_SECRET` | segredo de desenvolvimento | Chave HMAC do JWT. Se ausente ou curta, a aplicação usa um fallback de desenvolvimento e registra aviso; defina um segredo forte em produção. |
 | `STOCKFLOW_JWT_EXPIRATION_MINUTES` | `120` | Validade do token em minutos. |
 | `STOCKFLOW_ADMIN_NAME` | `Administrador` | Nome do admin inicial. |
-| `STOCKFLOW_ADMIN_EMAIL` | (definir por ambiente) | E-mail do admin inicial. |
-| `STOCKFLOW_ADMIN_PASSWORD` | (definir por ambiente) | Senha do admin inicial (perfil `postgres` exige a variável). |
+| `STOCKFLOW_ADMIN_EMAIL` | `admin@stockflow.local` | E-mail do admin inicial. |
+| `STOCKFLOW_ADMIN_PASSWORD` | `admin123` | Senha do admin inicial (perfil `postgres` exige a variável). |
 | `STOCKFLOW_CORS_ORIGINS` | `*` | Origens permitidas, separadas por vírgula. |
 | `STOCKFLOW_AI_ENABLED` | `true` | Habilita o provedor de IA. Com `false`, as respostas vêm diretamente dos dados consultados. |
 | `STOCKFLOW_AI_PROVIDER` | `auto` | `auto`, `openai`, `ollama` ou `off`. No `auto`: OpenAI se houver chave, senão Ollama local. |
@@ -289,7 +282,7 @@ $env:STOCKFLOW_JWT_SECRET = "<defina-um-segredo-com-no-minimo-32-caracteres>"
 | `STOCKFLOW_AI_API_KEY` | vazio | Chave da API OpenAI-compatible. Nunca é enviada ao navegador. |
 | `STOCKFLOW_AI_TIMEOUT` | `15s` | Timeout de conexão e leitura das chamadas ao provedor. |
 
-No perfil padrão, o console H2 fica disponível em `http://localhost:8080/h2-console` com JDBC URL `jdbc:h2:mem:stockflow`; as credenciais locais de desenvolvimento estão definidas na configuração do backend e não são publicadas aqui.
+No perfil padrão, o console H2 fica disponível em `http://localhost:8080/h2-console` com JDBC URL `jdbc:h2:mem:stockflow`, usuário `sa` e senha vazia.
 
 ---
 
@@ -350,7 +343,7 @@ Com a API em execução, há duas formas de testar no Postman:
    - No Postman: **Import → File** e selecione o arquivo.
    - A collection tem 46 requisições organizadas por pasta, variáveis (`baseUrl`, `token`, IDs) e scripts que salvam o token e os IDs automaticamente.
    - Execute a pasta **Autenticação → Login ADMIN** primeiro; depois as demais pastas na ordem.
-   - Variáveis padrão: `baseUrl = http://localhost:8080`; autentique-se com um usuário válido para preencher o `token`.
+   - Variáveis padrão: `baseUrl = http://localhost:8080`, admin `admin@stockflow.local` / `admin123`.
 
 > As descrições dos endpoints no Swagger são geradas pelo springdoc a partir dos controllers (`@Tag`, verbos e caminhos HTTP) e dos DTOs (`records`). Cada operação aparece agrupada por tag: Autenticação, Usuários, Categorias, Fornecedores, Depósitos, Produtos, Movimentações, Estoques, Relatórios e Segurança.
 
@@ -374,8 +367,8 @@ POST /api/v1/auth/login
 Content-Type: application/json
 
 {
-  "email": "<seu-email>",
-  "password": "<sua-senha>"
+  "email": "admin@stockflow.local",
+  "password": "admin123"
 }
 ```
 
@@ -387,7 +380,7 @@ Content-Type: application/json
   "user": {
     "id": 1,
     "name": "Administrador",
-    "email": "usuario@exemplo.com",
+    "email": "admin@stockflow.local",
     "role": "ADMIN",
     "active": true
   }
@@ -406,7 +399,7 @@ Content-Type: application/json
 {
   "name": "Operador",
   "email": "operador@stockflow.local",
-  "password": "<senha-forte>",
+  "password": "senha123",
   "role": "OPERATOR"
 }
 ```
@@ -774,18 +767,11 @@ O `docker-compose.yml` sobe PostgreSQL 16 e a API no perfil `postgres`:
 docker compose up --build
 ```
 
-O `docker-compose.yml` exige as variáveis abaixo, sem valores padrão:
-
-```powershell
-$env:STOCKFLOW_DB_PASSWORD = "<senha-do-banco>"
-$env:STOCKFLOW_JWT_SECRET = "<segredo-com-no-minimo-32-caracteres>"
-$env:STOCKFLOW_ADMIN_EMAIL = "<seu-email>"
-$env:STOCKFLOW_ADMIN_PASSWORD = "<sua-senha-forte>"
-```
-
 - API: <http://localhost:8080>
-- PostgreSQL: `localhost:5432` (banco/usuário `stockflow`)
+- PostgreSQL: `localhost:5432` (banco/usuário/senha: `stockflow`)
 - Volume persistente: `stockflow-data`
+
+Antes de usar em produção, altere `STOCKFLOW_JWT_SECRET` e `STOCKFLOW_ADMIN_PASSWORD` no `docker-compose.yml`.
 
 Para subir apenas o banco e rodar a API localmente:
 

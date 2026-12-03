@@ -16,6 +16,7 @@ import com.stockflow.repository.UserRepository;
 public class DataInitializer implements ApplicationRunner {
 
     private static final Logger log = LoggerFactory.getLogger(DataInitializer.class);
+    private static final String DEFAULT_PASSWORD = "admin123";
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
@@ -50,5 +51,8 @@ public class DataInitializer implements ApplicationRunner {
         userRepository.save(admin);
 
         log.info("Usuário administrador inicial criado: {}", email);
+        if (DEFAULT_PASSWORD.equals(properties.adminPassword())) {
+            log.warn("A senha padrão do administrador está em uso. Altere-a antes de expor a API publicamente.");
+        }
     }
 }

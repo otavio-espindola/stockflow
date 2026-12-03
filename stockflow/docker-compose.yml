@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: stockflow
       POSTGRES_USER: stockflow
-      POSTGRES_PASSWORD: ${STOCKFLOW_DB_PASSWORD:?Defina STOCKFLOW_DB_PASSWORD}
+      POSTGRES_PASSWORD: stockflow
     ports:
       - "5432:5432"
     volumes:
@@ -26,9 +26,9 @@ services:
       SPRING_PROFILES_ACTIVE: postgres
       STOCKFLOW_DB_URL: jdbc:postgresql://db:5432/stockflow
       STOCKFLOW_DB_USER: stockflow
-      STOCKFLOW_DB_PASSWORD: ${STOCKFLOW_DB_PASSWORD:?Defina STOCKFLOW_DB_PASSWORD}
-      STOCKFLOW_JWT_SECRET: ${STOCKFLOW_JWT_SECRET:?Defina STOCKFLOW_JWT_SECRET}
-      STOCKFLOW_ADMIN_PASSWORD: ${STOCKFLOW_ADMIN_PASSWORD:?Defina STOCKFLOW_ADMIN_PASSWORD}
+      STOCKFLOW_DB_PASSWORD: stockflow
+      STOCKFLOW_JWT_SECRET: troque-este-segredo-por-um-valor-forte-com-32-caracteres-ou-mais
+      STOCKFLOW_ADMIN_PASSWORD: admin123
       STOCKFLOW_AI_ENABLED: "true"
       STOCKFLOW_AI_PROVIDER: ${STOCKFLOW_AI_PROVIDER:-off}
       STOCKFLOW_AI_BASE_URL: ${STOCKFLOW_AI_BASE_URL:-}

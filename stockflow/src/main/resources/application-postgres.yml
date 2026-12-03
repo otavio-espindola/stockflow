@@ -13,7 +13,7 @@ spring:
 
 stockflow:
   jwt:
-    secret: ${STOCKFLOW_JWT_SECRET}
+    secret: ${STOCKFLOW_JWT_SECRET:stockflow-dev-secret-key-with-at-least-32-characters-long}
   bootstrap:
     admin-password: ${STOCKFLOW_ADMIN_PASSWORD}
 

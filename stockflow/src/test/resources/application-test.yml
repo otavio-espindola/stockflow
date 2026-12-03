@@ -19,4 +19,4 @@ stockflow:
   bootstrap:
     admin-name: Administrador Teste
     admin-email: admin@stockflow.test
-    admin-password: SenhaDeTeste@123
+    admin-password: admin123
