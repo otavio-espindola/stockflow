@@ -1,5 +1,7 @@
 # StockFlow
 
+> **Banco de dados:** a demonstração usa **H2 em memória** apenas para facilitar a avaliação — os dados são recriados a cada reinício. Para uso real, o projeto suporta **PostgreSQL** pelo perfil `postgres` (veja o [README do backend](stockflow/README.md)).
+
 [![Open in Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/otavio-espindola/stockflow)
 
 Sistema de controle de estoque, com API REST em Java/Spring Boot e interface web em Vue 3.
@@ -85,4 +87,4 @@ O frontend consome a API em `http://localhost:8080`. Veja o [README do frontend]
 
 ## Licença
 
-Consulte os arquivos de cada projeto.
+Distribuído sob a licença [MIT](LICENSE).
